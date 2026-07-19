@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #F5F2EC;
+  --color-paper-dark: #ECE8DE;
+  --color-ink: #111111;
+  --color-accent-red: #c13824;
+  
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-syne), sans-serif;
+  --font-serif: var(--font-cormorant), serif;
+  --font-bebas: var(--font-bebas), 'Impact', sans-serif;
+  --font-mono: var(--font-mono), 'Courier New', monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #F7F4EE;
+  --foreground: #111111;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom selections mimicking classical printed material */
+::selection {
+  background-color: var(--color-accent-red);
+  color: var(--color-paper);
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+  border-left: 1px solid rgba(17, 17, 17, 0.1);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-ink);
+}
+
+/* Utility layout helpers for editorial style */
+.grid-brutalist {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgba(17, 17, 17, 0.15);
+  border-left: 1px solid rgba(17, 17, 17, 0.15);
+}
+
+.grid-brutalist > * {
+  border-right: 1px solid rgba(17, 17, 17, 0.15);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.15);
+}
+
+.btn-brutalist {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-ink);
+  background-color: transparent;
+  color: var(--color-ink);
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-brutalist:hover {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn-brutalist-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-accent-red);
+  background-color: var(--color-accent-red);
+  color: var(--color-paper);
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-brutalist-red:hover {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
 }
