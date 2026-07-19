@@ -141,7 +141,7 @@ export default function HomePage() {
         <div className="max-w-[1440px] mx-auto space-y-12">
           <div className="text-center md:text-left space-y-2 border-b border-ink pb-6">
             <span className="text-[10px] font-display font-bold tracking-[0.2em] text-accent-red uppercase">ARCHIVAL PORTFOLIOS</span>
-            <h2 className="text-4xl md:text-6xl font-display font-black tracking-tight text-ink uppercase leading-none">
+            <h2 className="text-3xl md:text-5xl font-display font-black tracking-tight text-ink uppercase leading-none">
               DESIGN COLLECTIONS
             </h2>
           </div>
