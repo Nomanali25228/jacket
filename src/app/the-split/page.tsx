@@ -1,22 +1,22 @@
 "use client";
 
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, type Variants } from 'framer-motion';
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 20 },
   visible: (delay: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1], delay },
+    transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1] as const, delay },
   }),
 };
 
-const lineReveal = {
+const lineReveal: Variants = {
   hidden: { clipPath: 'inset(0 100% 0 0)' },
   visible: (delay: number) => ({
     clipPath: 'inset(0 0% 0 0)',
-    transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1], delay },
+    transition: { duration: 0.85, ease: [0.25, 0.1, 0.25, 1] as const, delay },
   }),
 };
 
